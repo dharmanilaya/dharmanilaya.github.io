@@ -135,3 +135,95 @@ byId('copy').addEventListener('click', async () => {
 });
 byId('contact').addEventListener('close', () => { copyState.textContent = ''; });
 
+// The counter in the screenshot is 64% of the display width, centred 37% down.
+// Match that circle to the SVG before moving the count from 78 to 108.
+function createJourney() {
+  const track = document.querySelector('.journey');
+  const stage = track.querySelector('.hero');
+  const copy = track.querySelector('.hero-copy');
+  const cue = track.querySelector('.explore');
+  const phone = track.querySelector('.phone');
+  const image = phone.querySelector('img');
+  const halo = track.querySelector('.aureole');
+  const dusk = track.querySelector('.dusk');
+  const focus = track.querySelector('.focus');
+  const mala = track.querySelector('.mala');
+  const invitation = track.querySelector('.invitation');
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const clamp = n => Math.max(0, Math.min(1, n));
+  function ease(value, from, to) {
+    const x = clamp((value - from) / (to - from));
+    return x * x * (3 - 2 * x);
+  }
+  function fade(element, opacity) {
+    element.style.opacity = opacity;
+    element.style.visibility = opacity ? 'visible' : 'hidden';
+    if (element.inert !== (opacity < .5)) element.inert = opacity < .5;
+  }
+  let bounds, pending = false, previous;
+  function measure() {
+    track.classList.toggle('motion', motion.matches);
+    const area = stage.getBoundingClientRect();
+    const slot = phone.parentElement.getBoundingClientRect();
+    const height = focus.offsetHeight;
+    const overflow = Math.max(0, area.height - height);
+    const radiusRatio = mala.offsetWidth / (image.offsetWidth * .64);
+    bounds = {
+      start: track.getBoundingClientRect().top + window.scrollY + overflow,
+      length: track.offsetHeight - stage.offsetHeight,
+      x: area.width / 2 - (slot.left + slot.width / 2 - area.left),
+      y: area.height - height / 2 - (slot.top - area.top + slot.height / 2),
+      ringOffset: image.offsetHeight * .13,
+      zoom: Math.max(1.18, radiusRatio)
+    };
+    stage.style.setProperty('--pin', -overflow + 'px');
+    previous = undefined;
+    render();
+  }
+  function render() {
+    pending = false;
+    const {start, length, x, y, ringOffset, zoom} = bounds;
+    const p = length ? clamp((scrollY - start) / length) : 0;
+    if (p === previous) return;
+    previous = p;
+    const centre = ease(p, 0, .37);
+    const closeup = ease(p, .32, .83);
+    const dissolve = ease(p, .64, .8);
+    const scale = 1 + centre * .09 + (zoom - 1.09) * closeup;
+    const shift = ringOffset * scale * ease(p, .30, .65);
+    const pan = 'translate3d(' + x * centre + 'px,' + y * centre + 'px,0)';
+    phone.style.transform = pan + ' translateY(' + shift + 'px) scale(' + scale + ')';
+    halo.style.transform = pan + ' rotate(' + p * 30 + 'deg) scale(' + (1 + closeup * .4) + ')';
+    halo.style.opacity = .36 * (1 - ease(p, .4, .71));
+    const lift = ease(p, 0, .21);
+    copy.style.transform = 'translateY(' + -55 * lift + 'px)';
+    fade(copy, 1 - lift);
+    fade(cue, 1 - ease(p, 0, .09));
+    dusk.style.opacity = ease(p, .08, .415);
+    fade(phone, 1 - dissolve);
+    focus.style.opacity = dissolve;
+    mala.style.transform = 'scale(' + scale / zoom + ')';
+    const count = 78 + Math.round(30 * ease(p, .76, .965));
+    if (byId('chant').textContent !== String(count)) {
+      byId('arc').setAttribute('stroke-dashoffset', 108 - count);
+      byId('chant').textContent = count;
+      byId('unit').textContent = count === 108 ? 'One mala' : 'of 108';
+    }
+    const reveal = ease(p, .78, .93);
+    fade(invitation, reveal);
+    invitation.style.transform = 'translateY(' + (1 - reveal) * 18 + 'px)';
+  }
+  cue.addEventListener('click', () => {
+    window.scrollTo({top: bounds.start + bounds.length, behavior:'smooth'});
+  });
+  window.addEventListener('scroll', () => {
+    if (pending || !bounds.length) return;
+    pending = true;
+    requestAnimationFrame(render);
+  }, {passive:true});
+  const sizes = new ResizeObserver(measure);
+  for (const element of [stage, focus, image, mala, copy]) sizes.observe(element);
+  motion.addEventListener('change', measure);
+  measure();
+}
+if ('ResizeObserver' in window && CSS.supports('height', '100svh')) createJourney();

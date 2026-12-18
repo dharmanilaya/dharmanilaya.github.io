@@ -37,7 +37,9 @@
  </div>
 </header>
 <main id="main">
-<section class="hero">
+<section class="journey" aria-label="DharmaNilaya for Android">
+ <div class="hero">
+  <div class="dusk" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <div class="tag"><svg aria-hidden="true"><use href="#i-sun"/></svg>Daily Hindu practice</div>
@@ -50,15 +52,39 @@
       <div class="status"><svg aria-hidden="true"><use href="#i-android"/></svg>Android app in testing</div>
     </div>
     <div class="showcase">
+      <div class="aureole" aria-hidden="true"></div>
       <button class="phone" data-screen="0" aria-label="Enlarge the Japa screenshot">
        <img src="assets/japa.webp" fetchpriority="high" width="864" height="1872" alt="DharmaNilaya Japa screen with 78 repetitions of Radha counted towards a mala of 108">
       </button>
     </div>
   </div>
+  <button class="explore" aria-label="Scroll to explore the Japa counter">
+    <span></span>Scroll to explore<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>
+  </button>
+  <div class="focus">
+    <div class="mala" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs>
+          <linearGradient id="fire" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#ffdb92"/><stop offset=".5" stop-color="#f09842"/><stop offset="1" stop-color="#c54c27"/>
+          </linearGradient>
+        </defs>
+        <circle cx="200" cy="200" r="193.5" stroke="#81512d" stroke-width="13"/>
+        <circle id="arc" cx="200" cy="200" r="193.5" transform="rotate(-90 200 200)" pathLength="108" stroke="url(#fire)" stroke-width="13" stroke-dasharray="108" stroke-dashoffset="30"/>
+        <text id="chant" x="200" y="212">78</text>
+        <text id="unit" x="200" y="249">of 108</text>
+      </svg>
+    </div>
+    <div class="invitation">
+      <h2>One tap. <em>One chant.</em></h2>
+      <button class="btn" data-open="demo"><svg aria-hidden="true"><use href="#i-tap"/></svg>Try Japa counter</button>
+    </div>
+  </div>
+ </div>
 </section>
 <section id="features" class="wrap section">
   <div class="ornament" aria-hidden="true"><img src="assets/lotus.svg" width="31" height="28" alt=""></div>
-  <h2>Inside DharmaNilaya</h2>
+  <h2>Inside <em>DharmaNilaya</em></h2>
   <div class="features">
    <article><svg aria-hidden="true"><use href="#i-mala"/></svg><h3>Japa counter</h3><p>Choose a sacred name or mantra. Count quietly with a tap, even in public, and see how many repetitions remain.</p><button data-screen="0">View Japa</button></article>
    <article><svg aria-hidden="true"><use href="#i-sun"/></svg><h3>Local Panchang</h3><p>Check sunrise and sunset where you are. See the current lunar day and when the next one begins.</p><button data-screen="1">View Panchang</button></article>
@@ -79,7 +105,7 @@
  </div>
 </section>
 <section id="faq" class="section wrap faq">
- <h2>Common questions</h2>
+ <h2>Common <em>questions</em></h2>
  <details><summary>Can I download DharmaNilaya yet?</summary><p>The Android app is in testing. If you’d like to try an early version, <button data-open="contact">get in touch</button> and tell us which Android phone you use.</p></details>
  <details><summary>What is Japa?</summary><p>Japa is the repetition of a sacred name or mantra. A mala is a string of beads used to keep count. In DharmaNilaya you can choose a round of 27, 54, 108 or 1,008 repetitions.</p></details>
  <details><summary>What does the Panchang show?</summary><p>The Panchang is a Hindu calendar. You can see the lunar day (Tithi), the Moon’s position among the lunar mansions (Nakshatra), and the times when these change for the selected day.</p></details>

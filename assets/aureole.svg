@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-300 -300 600 600" fill="none" stroke="#d89744" stroke-width=".95">
+  <defs>
+    <g id="petal">
+      <path d="M0 -156Q-60 -188 0 -265Q60 -188 0 -156ZM0 -171Q-36 -199 0 -245Q36 -199 0 -171Z"/>
+      <path d="M0 -194Q-13 -206 0 -227Q13 -206 0 -194Z" fill="#d89744" fill-opacity=".36"/>
+      <path transform="rotate(10)" d="M0 -155Q-54 -206 0 -234Q54 -206 0 -155Z"/>
+      <circle cy="-276" r="2" fill="#d89744"/>
+      <path transform="rotate(10)" d="M0 -240l4 -10 -4 -10 -4 10Z"/>
+    </g>
+    <g id="third"><use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(20)"/><use xlink:href="#petal" transform="rotate(40)"/><use xlink:href="#petal" transform="rotate(60)"/><use xlink:href="#petal" transform="rotate(80)"/><use xlink:href="#petal" transform="rotate(100)"/></g>
+  </defs>
+  <circle r="284"/><circle r="267"/><circle r="276" pathLength="108" stroke-width="2" stroke-linecap="round" stroke-dasharray=".015 .985"/>
+  <use xlink:href="#third"/><use xlink:href="#third" transform="rotate(120)"/><use xlink:href="#third" transform="rotate(240)"/>
+  <circle r="163"/><circle r="155"/><circle r="148" pathLength="108" stroke-linecap="round" stroke-width="2.5" stroke-dasharray=".01 .99"/>
+</svg>
