@@ -215,7 +215,7 @@ button.temples:hover {box-shadow:0 0 0 1px var(--accent)}
 .seva-back {position:absolute;left:-3cqw;padding:2.5cqw;border-radius:50%;transform:rotate(180deg)}
 .seva-back:hover {background:var(--tint)}
 .seva h3 {font-size:7.35cqw;margin:0 0 4cqw}
-.seva h3:focus {outline:none}
+#road-ahead .seva h3[tabindex="-1"]:focus {outline:none}
 .seva-stage:not([hidden]) {display:flex;flex-direction:column;min-height:calc(100% - 14cqw);padding-bottom:6cqw}
 .seva-label {text-transform:uppercase;letter-spacing:.105em;font-size:3.35cqw;font-weight:700;color:var(--soft)}
 .seva-banner {
@@ -238,8 +238,8 @@ button.temples:hover {box-shadow:0 0 0 1px var(--accent)}
 .seva-destination {margin-bottom:6cqw}
 .seva-destination small {gap:1cqw}
 .seva-destination small svg {width:4cqw;height:4cqw}
-.seva-cause {padding:4.2cqw 4cqw;border-left:.85cqw solid var(--accent);background:var(--tint);border-radius:0 3.8cqw 3.8cqw 0;margin-bottom:5cqw}
-.seva-cause small {line-height:1.4;margin-top:.8cqw}
+.seva-profile {padding:4.2cqw 4cqw;border-left:.85cqw solid var(--accent);background:var(--tint);border-radius:0 3.8cqw 3.8cqw 0;margin-bottom:5cqw}
+.seva-profile small {line-height:1.4;margin-top:.8cqw}
 .seva-input-wrap {
   gap:2cqw;color:var(--accent);margin:1.9cqw 0 2.7cqw;padding:2.3cqw 4cqw;
   border:1px solid var(--line);border-radius:3cqw;background:var(--panel);font:500 8cqw var(--serif)

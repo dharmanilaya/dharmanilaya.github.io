@@ -242,23 +242,23 @@
         <h3 tabindex="-1">Support a temple</h3>
         <div class="seva-banner">
          <b>Temple seva</b>
-         <span>Choose a cause<br>close to your heart.</span>
+         <span>Find a temple<br>close to your heart.</span>
         </div>
         <div class="seva-label">Sample temples</div>
-        <button class="seva-pick" data-palette="sunrise" data-description="Help serve fresh meals to visitors and local families.">
-         <svg class="seva-art" aria-hidden="true"><use href="#seva-art"/></svg><span><b>Anand Ghat Mandir</b><small><span>Varanasi</span> · <span>Daily meals</span></small></span><svg aria-hidden="true"><use href="#i-next"/></svg>
+        <button class="seva-pick" data-palette="sunrise" data-description="At this riverside shrine, devotees offer Ganga water and bilva leaves to the Shiva lingam.">
+         <svg class="seva-art" aria-hidden="true"><use href="#seva-art"/></svg><span><b>Anand Ghat Mandir</b><small><span>Varanasi</span> · <span>Lord Shiva</span></small></span><svg aria-hidden="true"><use href="#i-next"/></svg>
         </button>
-        <button class="seva-pick" data-palette="garden" data-description="Help the gardeners tend tulsi plants and seasonal flowers.">
-         <svg class="seva-art" aria-hidden="true"><use href="#seva-art"/></svg><span><b>Kunj Seva Mandir</b><small><span>Vrindavan</span> · <span>Temple gardens</span></small></span><svg aria-hidden="true"><use href="#i-next"/></svg>
+        <button class="seva-pick" data-palette="garden" data-description="Devotees gather in the tulsi courtyard to sing bhajans for Radha and Krishna each evening.">
+         <svg class="seva-art" aria-hidden="true"><use href="#seva-art"/></svg><span><b>Kunj Seva Mandir</b><small><span>Vrindavan</span> · <span>Radha Krishna</span></small></span><svg aria-hidden="true"><use href="#i-next"/></svg>
         </button>
-        <button class="seva-pick" data-palette="rose" data-description="Provide cotton wicks and oil for evening aarti.">
-         <svg class="seva-art" aria-hidden="true"><use href="#seva-art"/></svg><span><b>Aruna Mandir</b><small><span>Jaipur</span> · <span>Lamp offerings</span></small></span><svg aria-hidden="true"><use href="#i-next"/></svg>
+        <button class="seva-pick" data-palette="rose" data-description="The shrine faces east. At sunrise, devotees offer water to Surya Dev from the temple steps.">
+         <svg class="seva-art" aria-hidden="true"><use href="#seva-art"/></svg><span><b>Aruna Mandir</b><small><span>Jaipur</span> · <span>Surya Dev</span></small></span><svg aria-hidden="true"><use href="#i-next"/></svg>
         </button>
        </div>
        <div class="seva-stage" data-stage="amount" hidden>
         <h3 tabindex="-1">Your offering</h3>
         <div class="seva-destination"><svg class="seva-art" aria-hidden="true"><use href="#seva-art"/></svg><div><b data-temple></b><small><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-city></span></small></div></div>
-        <div class="seva-cause"><b data-cause></b><small id="seva-description"></small></div>
+        <div class="seva-profile"><b>Dedicated to <span data-deity></span></b><small id="seva-description"></small></div>
         <label for="seva-input" class="seva-label">Donation amount</label>
         <div class="seva-input-wrap">₹<input id="seva-input" type="text" inputmode="numeric" autocomplete="off" value="1000" aria-describedby="seva-hint" aria-label="Demo donation in whole rupees"></div>
         <div class="seva-presets" role="group" aria-label="Suggested amounts">
@@ -269,7 +269,7 @@
        </div>
        <div class="seva-stage" data-stage="review" hidden>
         <h3 tabindex="-1">Review donation</h3>
-        <div class="seva-destination"><svg class="seva-art" aria-hidden="true"><use href="#seva-art"/></svg><div><b data-temple></b><small data-cause></small></div></div>
+        <div class="seva-destination"><svg class="seva-art" aria-hidden="true"><use href="#seva-art"/></svg><div><b data-temple></b><small data-deity></small></div></div>
         <div class="seva-method"><b>UPI</b> Sample checkout</div>
         <div class="sample-box seva-ledger">
          <div><b>Your total</b><b data-total></b></div>
@@ -292,7 +292,7 @@
          <div class="seva-label">Illustrative offering</div>
          <strong data-total></strong>
          <b data-temple></b>
-         <small data-cause></small>
+         <small data-deity></small>
          <div class="seva-payout"><span>Temple share</span><b data-net></b></div>
         </div>
         <button class="seva-action" id="seva-restart">Explore other temples</button>

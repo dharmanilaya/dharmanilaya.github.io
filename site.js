@@ -251,9 +251,9 @@ sevaBack.addEventListener('click', () => {
 for (const choice of seva.querySelectorAll('.seva-pick')) {
   choice.addEventListener('click', () => {
     setDemoValue('temple', choice.querySelector('b').textContent);
-    const [city, cause] = choice.querySelectorAll('small span');
+    const [city, deity] = choice.querySelectorAll('small span');
     setDemoValue('city', city.textContent);
-    setDemoValue('cause', cause.textContent);
+    setDemoValue('deity', deity.textContent);
     byId('seva-description').textContent = choice.dataset.description;
     seva.dataset.palette = choice.dataset.palette;
     sevaInput.value = '1000';
