@@ -19,6 +19,7 @@ p{color:var(--muted)}
 header{position:relative;z-index:5;background:#fffbf3;border-bottom:1px solid #6f3d181f}
 .top,nav,.actions,.btn,.brand,.status,.tag,footer .wrap,.ornament,.result,.demo-actions,.choices{display:flex;align-items:center}
 .top{height:84px;gap:clamp(34px,4vw,76px)}
+.app-icon{height:auto;aspect-ratio:1;border-radius:21%;flex:none}
 .brand{font:600 1.61rem/1 var(--serif);letter-spacing:-.05em;gap:10px;white-space:nowrap;margin-right:auto}
 nav{gap:clamp(25px,3vw,52px);font-size:1rem;font-weight:500}
 nav a:hover,footer a:hover{color:var(--rust)}
