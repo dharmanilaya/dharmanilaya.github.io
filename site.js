@@ -179,7 +179,24 @@ const showRupees = paise => '₹' + (paise / 100).toLocaleString('en-IN', {
   minimumFractionDigits: 2, maximumFractionDigits: 2
 });
 
+// Keep the preview rates and the amounts in the breakdown in sync.
+const platformPercent = 3;
+const gatewayPercent = 2;
+const gstPercent = 18;
+byId('platform-rate').textContent = platformPercent + '%';
+byId('gateway-rate').textContent = (gatewayPercent * (100 + gstPercent) / 100).toFixed(2) + '%';
+
+const feeToggle = byId('seva-toggle');
+const feeDetails = feeToggle.getAttribute('aria-controls').split(' ').map(byId);
+function showFeeDetails(expanded) {
+  feeToggle.setAttribute('aria-expanded', String(expanded));
+  feeToggle.querySelector('span').textContent = expanded ? 'Hide fee breakdown' : 'Show fee breakdown';
+  for (const item of feeDetails) item.hidden = !expanded;
+}
+feeToggle.addEventListener('click', () => showFeeDetails(feeToggle.getAttribute('aria-expanded') !== 'true'));
+
 function showSevaStep(name, focus = true) {
+  if (name === 'review') showFeeDetails(false);
   for (const stage of sevaStages) stage.hidden = stage.dataset.stage !== name;
   sevaBack.setAttribute('aria-label', {
     list: 'Back to More', amount: 'Choose another temple',
@@ -195,22 +212,24 @@ function setDemoValue(key, text) {
 
 function syncAmount() {
   const text = sevaInput.value.trim();
-  const valid = /^[1-9]\d{0,4}$/.test(text);
+  const valid = /^[1-9]\d{0,5}$/.test(text) && Number(text) <= 100000;
   reviewButton.disabled = !valid;
   sevaInput.setAttribute('aria-invalid', String(!valid));
   for (const choice of amountChoices) {
     choice.setAttribute('aria-pressed', String(choice.dataset.rupees === text));
   }
-  sevaHint.textContent = valid ? 'Type an amount or choose one above.' : 'Enter ₹1 to ₹99,999 in whole rupees.';
+  sevaHint.textContent = valid ? 'Type an amount or choose one above.' : 'Enter ₹1 to ₹1,00,000 in whole rupees.';
   if (!valid) return;
 
   // Illustrative split in paise. Round the gateway fee and its GST separately.
   const total = Number(text) * 100;
-  const platform = Math.round(total * 3 / 100);
-  const gateway = Math.round(total * 2 / 100);
-  const processing = gateway + Math.round(gateway * 18 / 100);
+  const platform = Math.round(total * platformPercent / 100);
+  const gateway = Math.round(total * gatewayPercent / 100);
+  const processing = gateway + Math.round(gateway * gstPercent / 100);
   setDemoValue('total', showRupees(total));
-  setDemoValue('net', showRupees(total - platform - processing));
+  const fees = platform + processing;
+  setDemoValue('net', showRupees(total - fees));
+  byId('seva-fees-total').textContent = showRupees(fees);
   byId('seva-platform').textContent = '−' + showRupees(platform);
   byId('seva-gateway').textContent = '−' + showRupees(processing);
 }

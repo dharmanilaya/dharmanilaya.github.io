@@ -207,7 +207,7 @@ button.temples {width:100%;text-align:left;display:block}
 button.temples span {font-weight:650;color:var(--accent)}
 button.temples:hover {box-shadow:0 0 0 1px var(--accent)}
 .seva {padding-top:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.seva-bar,.seva-pick,.seva-destination,.seva-destination small,.seva-action,.seva-input-wrap,.seva-presets,.seva-ledger>div,.seva-method,.seva-payout {
+.seva-bar,.seva-pick,.seva-destination,.seva-destination small,.seva-action,.seva-input-wrap,.seva-presets,.seva-ledger>div:not([hidden]),.seva-method,.seva-payout {
   display:flex;align-items:center
 }
 .seva-bar {position:relative;justify-content:center;height:11cqw;margin:0 0 3cqw}
@@ -261,11 +261,23 @@ button.temples:hover {box-shadow:0 0 0 1px var(--accent)}
 .seva-ledger {margin:2.2cqw 0 3cqw;padding:4.2cqw;font-variant-numeric:tabular-nums}
 .seva-ledger>div,.seva-payout {justify-content:space-between;gap:1cqw}
 .seva-ledger>div:first-child {font-size:4.8cqw}
-.seva-ledger>div+div {margin-top:4cqw}
+.seva-ledger>div+div {margin-top:3.2cqw}
+.seva-fee span:first-child {margin-right:auto}
+.seva-fee span:last-child {min-width:22cqw;text-align:right;color:var(--text)}
+#seva-fees {font-size:4cqw}
+#seva-toggle {
+  display:flex;align-items:center;gap:1cqw;min-height:11.5cqw;
+  color:var(--accent);font-weight:650;margin-top:1cqw
+}
+#seva-toggle span {color:inherit}
+#seva-toggle:hover span {text-decoration:underline;text-underline-offset:3px}
+#seva-toggle svg {width:4.5cqw;height:4.5cqw;transform:rotate(90deg)}
+#seva-toggle[aria-expanded=true] svg {transform:rotate(-90deg)}
 .seva-ledger span {font-size:3.95cqw;color:var(--soft)}
 .seva-ledger>div:last-child,.seva-payout {margin-top:4cqw;padding-top:4cqw;border-top:1px dashed var(--line);color:var(--accent);font-size:4.45cqw}
-.seva-note {line-height:1.45}
-.seva-method {gap:2.5cqw;margin-block:3cqw;color:var(--soft);font-size:3.8cqw}
+.seva-ledger>div:last-child {margin-top:0}
+.seva-note {line-height:1.45;margin-bottom:3cqw}
+.seva-method {gap:2.5cqw;margin-bottom:1cqw;color:var(--soft);font-size:3.8cqw}
 .seva-method b {padding:1cqw 2cqw;font-weight:800;letter-spacing:.06em;background:var(--tint);color:var(--accent);border-radius:1.6cqw}
 [data-stage=thanks] {text-align:center}
 .seva-seal {height:40cqw;display:grid;place-items:center;background:url(assets/aureole.svg) center/contain no-repeat;margin-bottom:2cqw}

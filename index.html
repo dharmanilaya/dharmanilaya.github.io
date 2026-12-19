@@ -270,15 +270,18 @@
        <div class="seva-stage" data-stage="review" hidden>
         <h3 tabindex="-1">Review donation</h3>
         <div class="seva-destination"><svg class="seva-art" aria-hidden="true"><use href="#seva-art"/></svg><div><b data-temple></b><small data-cause></small></div></div>
-        <div class="seva-label">Sample breakdown</div>
+        <div class="seva-method"><b>UPI</b> Sample checkout</div>
         <div class="sample-box seva-ledger">
          <div><b>Your total</b><b data-total></b></div>
-         <div><span>Platform fee</span><span id="seva-platform"></span></div>
-         <div><span>Gateway fee incl. GST</span><span id="seva-gateway"></span></div>
+         <div class="seva-fee"><span>Platform fee</span><span id="platform-rate"></span><span id="seva-platform" hidden></span></div>
+         <div class="seva-fee"><span>Gateway fee incl. GST</span><span id="gateway-rate"></span><span id="seva-gateway" hidden></span></div>
+         <div id="seva-fees" hidden><b>Total fees</b><b id="seva-fees-total"></b></div>
+         <button id="seva-toggle" type="button" aria-expanded="false" aria-controls="seva-platform seva-gateway seva-fees">
+          <span>Show fee breakdown</span><svg aria-hidden="true"><use href="#i-next"/></svg>
+         </button>
          <div><b>Temple receives</b><b data-net></b></div>
         </div>
-        <small class="seva-note">Both fees come out of your total. No extra charge is added.</small>
-        <div class="seva-method"><b>UPI</b> Sample checkout</div>
+        <small class="seva-note">Both fees are included in your total.</small>
         <button class="seva-action" id="seva-confirm">Preview confirmation <svg aria-hidden="true"><use href="#i-next"/></svg></button>
        </div>
        <div class="seva-stage" data-stage="thanks" hidden>
