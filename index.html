@@ -38,6 +38,17 @@
 <symbol id="i-languages" viewBox="0 0 24 24"><path d="M2 5h13M8.5 2v3M5 9q2 5 7 7M12 5Q10 14 3 17M12 21l5-12 5 12m-8-4h6"/></symbol>
 <symbol id="i-widget" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><rect x="7.5" y="5.5" width="9" height="6" rx="1"/><path d="M10 18h4"/></symbol>
 <symbol id="i-dial" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="i-confirm" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="seva-art" viewBox="0 0 96 96">
+ <circle cx="31" cy="36" r="22" fill="#fff6c9"/>
+ <path d="M0 65Q15 52 29 59T60 55T96 47V96H0Z" opacity=".24"/>
+ <path d="M0 77 36 61 52 70 96 54V96H0Z" opacity=".36"/>
+ <path d="M61 21V5l17 4-14 4v8zm-3 0h9l-2 4H60z" fill="#ba4818"/>
+ <path d="M58 26h9q1 13 11 25H47q10-12 11-25Z M45 52h35v4H45zm4 4h27v22H49zM23 50l13-12 13 12ZM21 52h30v4H21zm4 4h23v22H25zM15 79h69v4H15zM8 84h83v5H8zM0 90h96v6H0z"/>
+ <path d="M32 77V65q4-10 8 0v12zm25 0V65q5-12 10 0v12zm5-46 6 18H56Z" fill="#ffdea0"/>
+ <path d="m9 26 5 3 6-5m-1-8 4 2 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/>
+</symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
 <header>
@@ -137,7 +148,10 @@
     <svg aria-hidden="true"><use href="#i-people"/></svg><span><b>Samuhik Sankalp</b><span>Share a Japa goal with friends and family. See how each person’s practice adds up.</span></span><svg aria-hidden="true"><use href="#i-next"/></svg>
    </button>
    <button class="road-option" data-preview="4" aria-pressed="false" aria-controls="concept-body">
-    <svg aria-hidden="true"><use href="#i-temple"/></svg><span><b>Beyond the counter</b><span>Choose from ten languages, celebrate milestones, add widgets and support verified temples.</span></span><svg aria-hidden="true"><use href="#i-next"/></svg>
+    <svg aria-hidden="true"><use href="#i-more"/></svg><span><b>Beyond the counter</b><span>Choose from ten languages, celebrate milestones and add home screen widgets.</span></span><svg aria-hidden="true"><use href="#i-next"/></svg>
+   </button>
+   <button class="road-option" data-preview="5" aria-pressed="false" aria-controls="concept-body">
+    <svg aria-hidden="true"><use href="#i-temple"/></svg><span><b>Temple donations</b><span>Choose a sample temple and see how much it would receive. No money changes hands.</span></span><svg aria-hidden="true"><use href="#i-next"/></svg>
    </button>
   </div>
   <div class="road-art">
@@ -213,11 +227,73 @@
       <div class="sample" hidden aria-label="More preview" role="group">
        <div class="sample-kicker">Personalise your practice</div>
       <h3>More</h3>
-      <div class="sample-landscape temples"><svg aria-hidden="true"><use href="#i-temple"/></svg><b>Support a temple</b><span>Explore verified temples</span></div>
+      <button class="sample-landscape temples" aria-label="Preview temple donations"><svg aria-hidden="true"><use href="#i-temple"/></svg><b>Support a temple</b><span>Explore sample temples →</span></button>
       <div class="sample-row"><svg aria-hidden="true"><use href="#i-compass"/></svg><div><b>Spiritual compass</b><small>Find your direction</small></div></div>
       <div class="sample-row"><svg aria-hidden="true"><use href="#i-languages"/></svg><div><b>App language</b><small>English · 10 languages</small></div></div>
       <div class="sample-row"><svg aria-hidden="true"><use href="#i-widget"/></svg><div><b>Home screen widgets</b><small>Japa, Sankalp and timings</small></div></div>
       <div class="sample-row"><svg aria-hidden="true"><use href="#i-goal"/></svg><div><b>My milestones</b><small>1 lakh chants completed</small></div></div>
+      </div>
+      <div class="sample seva" hidden role="group" aria-label="Temple donation demo">
+       <div class="seva-bar">
+        <button type="button" class="seva-back" aria-label="Back to More"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+        <span>Demo only · No payments</span>
+       </div>
+       <div class="seva-stage" data-stage="list">
+        <h3 tabindex="-1">Support a temple</h3>
+        <div class="seva-banner">
+         <b>Temple seva</b>
+         <span>Choose a cause<br>close to your heart.</span>
+        </div>
+        <div class="seva-label">Sample temples</div>
+        <button class="seva-pick" data-palette="sunrise" data-description="Help serve fresh meals to visitors and local families.">
+         <svg class="seva-art" aria-hidden="true"><use href="#seva-art"/></svg><span><b>Anand Ghat Mandir</b><small><span>Varanasi</span> · <span>Daily meals</span></small></span><svg aria-hidden="true"><use href="#i-next"/></svg>
+        </button>
+        <button class="seva-pick" data-palette="garden" data-description="Help the gardeners tend tulsi plants and seasonal flowers.">
+         <svg class="seva-art" aria-hidden="true"><use href="#seva-art"/></svg><span><b>Kunj Seva Mandir</b><small><span>Vrindavan</span> · <span>Temple gardens</span></small></span><svg aria-hidden="true"><use href="#i-next"/></svg>
+        </button>
+        <button class="seva-pick" data-palette="rose" data-description="Provide cotton wicks and oil for evening aarti.">
+         <svg class="seva-art" aria-hidden="true"><use href="#seva-art"/></svg><span><b>Aruna Mandir</b><small><span>Jaipur</span> · <span>Lamp offerings</span></small></span><svg aria-hidden="true"><use href="#i-next"/></svg>
+        </button>
+       </div>
+       <div class="seva-stage" data-stage="amount" hidden>
+        <h3 tabindex="-1">Your offering</h3>
+        <div class="seva-destination"><svg class="seva-art" aria-hidden="true"><use href="#seva-art"/></svg><div><b data-temple></b><small><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-city></span></small></div></div>
+        <div class="seva-cause"><b data-cause></b><small id="seva-description"></small></div>
+        <label for="seva-input" class="seva-label">Donation amount</label>
+        <div class="seva-input-wrap">₹<input id="seva-input" type="text" inputmode="numeric" autocomplete="off" value="1000" aria-describedby="seva-hint" aria-label="Demo donation in whole rupees"></div>
+        <div class="seva-presets" role="group" aria-label="Suggested amounts">
+         <button data-rupees="501">₹501</button><button data-rupees="1000">₹1,000</button><button data-rupees="2100">₹2,100</button>
+        </div>
+        <small id="seva-hint" role="status"></small>
+        <button class="seva-action" id="seva-review">Review donation <svg aria-hidden="true"><use href="#i-next"/></svg></button>
+       </div>
+       <div class="seva-stage" data-stage="review" hidden>
+        <h3 tabindex="-1">Review donation</h3>
+        <div class="seva-destination"><svg class="seva-art" aria-hidden="true"><use href="#seva-art"/></svg><div><b data-temple></b><small data-cause></small></div></div>
+        <div class="seva-label">Sample breakdown</div>
+        <div class="sample-box seva-ledger">
+         <div><b>Your total</b><b data-total></b></div>
+         <div><span>Platform fee</span><span id="seva-platform"></span></div>
+         <div><span>Gateway fee incl. GST</span><span id="seva-gateway"></span></div>
+         <div><b>Temple receives</b><b data-net></b></div>
+        </div>
+        <small class="seva-note">Both fees come out of your total. No extra charge is added.</small>
+        <div class="seva-method"><b>UPI</b> Sample checkout</div>
+        <button class="seva-action" id="seva-confirm">Preview confirmation <svg aria-hidden="true"><use href="#i-next"/></svg></button>
+       </div>
+       <div class="seva-stage" data-stage="thanks" hidden>
+        <div class="seva-seal"><svg aria-hidden="true"><use href="#i-confirm"/></svg></div>
+        <h3 tabindex="-1">Thank you</h3>
+        <small>Sample confirmation · No money sent</small>
+        <div class="sample-box seva-summary">
+         <div class="seva-label">Illustrative offering</div>
+         <strong data-total></strong>
+         <b data-temple></b>
+         <small data-cause></small>
+         <div class="seva-payout"><span>Temple share</span><b data-net></b></div>
+        </div>
+        <button class="seva-action" id="seva-restart">Explore other temples</button>
+       </div>
       </div>
      </div>
      <div class="concept-tabs" role="group" aria-label="Preview screen">

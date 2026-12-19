@@ -142,13 +142,18 @@ const previewButtons = document.querySelectorAll('[data-preview]');
 const previewScreens = preview.querySelectorAll('.sample');
 const mobilePreview = document.querySelector('.road-mobile');
 const descriptions = document.querySelectorAll('.road-option');
+const donationIndex = [...previewScreens].indexOf(preview.querySelector('.seva'));
+const moreIndex = [...previewScreens].findIndex(screen => screen.querySelector('.temples'));
 let activePreview = 0;
 function showPreview(index) {
   activePreview = index;
+  if (index === donationIndex) showSevaStep('list', false);
   mobilePreview.querySelector('b').textContent = descriptions[index].querySelector('b').textContent;
   mobilePreview.querySelector('p').textContent = descriptions[index].querySelector('span span').textContent;
   for (const button of previewButtons) {
-    button.setAttribute('aria-pressed', String(Number(button.dataset.preview) === index));
+    const inMore = index === donationIndex && button.closest('.concept-tabs');
+    const selected = inMore ? moreIndex : index;
+    button.setAttribute('aria-pressed', String(Number(button.dataset.preview) === selected));
   }
   previewScreens.forEach((screen, i) => { screen.hidden = index !== i; });
 }
@@ -161,6 +166,96 @@ mobilePreview.querySelectorAll('button').forEach((button, i) => {
     showPreview((activePreview + (i ? 1 : -1) + total) % total);
   });
 });
+
+// A local design preview. No payment SDK, account details or network requests.
+const seva = preview.querySelector('.seva');
+const sevaStages = [...seva.querySelectorAll('.seva-stage')];
+const sevaBack = seva.querySelector('.seva-back');
+const sevaInput = byId('seva-input');
+const amountChoices = seva.querySelectorAll('[data-rupees]');
+const reviewButton = byId('seva-review');
+const sevaHint = byId('seva-hint');
+const showRupees = paise => '₹' + (paise / 100).toLocaleString('en-IN', {
+  minimumFractionDigits: 2, maximumFractionDigits: 2
+});
+
+function showSevaStep(name, focus = true) {
+  for (const stage of sevaStages) stage.hidden = stage.dataset.stage !== name;
+  sevaBack.setAttribute('aria-label', {
+    list: 'Back to More', amount: 'Choose another temple',
+    review: 'Edit amount', thanks: 'Return to temple list'
+  }[name]);
+  seva.scrollTop = 0;
+  if (focus) seva.querySelector('[data-stage]:not([hidden]) h3').focus({preventScroll:true});
+}
+
+function setDemoValue(key, text) {
+  for (const target of seva.querySelectorAll('[data-' + key + ']')) target.textContent = text;
+}
+
+function syncAmount() {
+  const text = sevaInput.value.trim();
+  const valid = /^[1-9]\d{0,4}$/.test(text);
+  reviewButton.disabled = !valid;
+  sevaInput.setAttribute('aria-invalid', String(!valid));
+  for (const choice of amountChoices) {
+    choice.setAttribute('aria-pressed', String(choice.dataset.rupees === text));
+  }
+  sevaHint.textContent = valid ? 'Type an amount or choose one above.' : 'Enter ₹1 to ₹99,999 in whole rupees.';
+  if (!valid) return;
+
+  // Illustrative split in paise. Round the gateway fee and its GST separately.
+  const total = Number(text) * 100;
+  const platform = Math.round(total * 3 / 100);
+  const gateway = Math.round(total * 2 / 100);
+  const processing = gateway + Math.round(gateway * 18 / 100);
+  setDemoValue('total', showRupees(total));
+  setDemoValue('net', showRupees(total - platform - processing));
+  byId('seva-platform').textContent = '−' + showRupees(platform);
+  byId('seva-gateway').textContent = '−' + showRupees(processing);
+}
+
+const supportTemple = preview.querySelector('.temples');
+supportTemple.addEventListener('click', () => {
+  showPreview(donationIndex);
+  sevaBack.focus({preventScroll:true});
+});
+sevaBack.addEventListener('click', () => {
+  const current = seva.querySelector('[data-stage]:not([hidden])').dataset.stage;
+  if (current === 'list') {
+    showPreview(moreIndex);
+    supportTemple.focus({preventScroll:true});
+  } else {
+    showSevaStep(current === 'review' ? 'amount' : 'list');
+  }
+});
+for (const choice of seva.querySelectorAll('.seva-pick')) {
+  choice.addEventListener('click', () => {
+    setDemoValue('temple', choice.querySelector('b').textContent);
+    const [city, cause] = choice.querySelectorAll('small span');
+    setDemoValue('city', city.textContent);
+    setDemoValue('cause', cause.textContent);
+    byId('seva-description').textContent = choice.dataset.description;
+    seva.dataset.palette = choice.dataset.palette;
+    sevaInput.value = '1000';
+    syncAmount();
+    showSevaStep('amount');
+  });
+}
+for (const choice of amountChoices) {
+  choice.addEventListener('click', () => {
+    sevaInput.value = choice.dataset.rupees;
+    syncAmount();
+  });
+}
+sevaInput.addEventListener('input', syncAmount);
+reviewButton.addEventListener('click', () => {
+  syncAmount();
+  if (!reviewButton.disabled) showSevaStep('review');
+});
+byId('seva-confirm').addEventListener('click', () => showSevaStep('thanks'));
+byId('seva-restart').addEventListener('click', () => showSevaStep('list'));
+
 showPreview(0);
 const themeButton = preview.querySelector('.concept-theme');
 themeButton.addEventListener('click', () => {
