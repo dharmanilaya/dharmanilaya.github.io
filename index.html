@@ -14,6 +14,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/lora.woff2" crossorigin>
 <link rel="preload" as="image" href="assets/ghats.webp">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="road-ahead.css">
 <script src="site.js" defer></script>
 </head>
 <body id="home">
@@ -27,12 +28,22 @@
 <symbol id="i-sun" viewBox="0 0 40 40"><path d="M3 26h34M10 31h20M16 36h8M10 26a10 10 0 0 1 20 0M20 5v6M5 12l4 4m26-4-4 4M2 21l3.5.8M38 21l-3.5.8M12 8l1.4 3.2M28 8l-1.4 3.2"/></symbol>
 <symbol id="i-goal" viewBox="0 0 40 40"><path d="M17 3C15 15 14 16 3 19c11 2 12 4 14 16 3-12 4-14 15-16C21 16 20 15 17 3Z M31 2l1.4 4.6L37 8l-4.6 1.4L31 14l-1.4-4.6L25 8l4.6-1.4zM31 27l1.2 3.8L36 32l-3.8 1.2L31 37l-1.2-3.8L26 32l3.8-1.2z"/></symbol>
 <symbol id="i-bell" viewBox="0 0 40 40"><path d="M9 21v-4a11 11 0 1 1 22 0v4q0 4 4 7v2H5v-2q4-3 4-7ZM16 34q4 6 8 0M18 6V3h4v3M3 15q.2-5 4-9m30 9q-.2-5-4-9M14 16a6 6 0 0 1 4-5"/></symbol>
+<symbol id="i-library" viewBox="0 0 24 24"><path d="M12 6C9 4 5 3 2 4v15c3-1 7 0 10 2 3-2 7-3 10-2V4c-3-1-7 0-10 2Zm0 0v15M5 8l4 1M5 12l4 1M19 8l-4 1M19 12l-4 1"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 4a3.5 3.5 0 0 1 0 7m1 3a6 6 0 0 1 5 6"/></symbol>
+<symbol id="i-temple" viewBox="0 0 24 24"><path d="M2 21h20M4 18h16M5 18v-6h14v6M10 18v-2a2 2 0 0 1 4 0v2M4 12l4-3h8l4 3M9 9l3-4 3 4M12 5V1l5 1.5L12 4"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 16 2-6 6-2-2 6Z"/></symbol>
+<symbol id="i-languages" viewBox="0 0 24 24"><path d="M2 5h13M8.5 2v3M5 9q2 5 7 7M12 5Q10 14 3 17M12 21l5-12 5 12m-8-4h6"/></symbol>
+<symbol id="i-widget" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><rect x="7.5" y="5.5" width="9" height="6" rx="1"/><path d="M10 18h4"/></symbol>
+<symbol id="i-dial" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
 <header>
  <div class="wrap top">
   <a href="#home" class="brand"><img class="app-icon" src="assets/dharmanilaya-icon.png" alt="" width="44" height="44">DharmaNilaya</a>
-  <nav id="sections" aria-label="Main"><a href="#features">Features</a><a href="#planner">Sankalp planner</a><a href="#faq">FAQ</a></nav>
+  <nav id="sections" aria-label="Main"><a href="#features">Features</a><a href="#planner">Sankalp planner</a><a href="#road-ahead">The Road Ahead</a><a href="#faq">FAQ</a></nav>
   <button class="contact btn outline" data-open="contact"><svg aria-hidden="true"><use href="#i-mail"/></svg>Get in touch</button>
   <button id="menu" aria-controls="sections" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
  </div>
@@ -105,9 +116,135 @@
   </form>
  </div>
 </section>
+<section id="road-ahead" aria-labelledby="road-title">
+ <div class="wrap road-layout">
+  <div class="road-heading">
+   <div class="tag"><svg aria-hidden="true"><use href="#i-goal"/></svg>In the works</div>
+   <h2 id="road-title">The Road <em>Ahead</em></h2>
+   <p>Try the tabs on the phone to preview our plans. Tap the moon to see the design in dark mode.</p>
+  </div>
+  <div class="road-options" role="group" aria-label="Preview a planned feature">
+   <button class="road-option" data-preview="0" aria-pressed="true" aria-controls="concept-body">
+    <svg aria-hidden="true"><use href="#i-mala"/></svg><span><b>My Sadhana</b><span>Build a daily routine, feel a vibration after each mala and track your Japa on a heatmap.</span></span><svg aria-hidden="true"><use href="#i-next"/></svg>
+   </button>
+   <button class="road-option" data-preview="1" aria-pressed="false" aria-controls="concept-body">
+    <svg aria-hidden="true"><use href="#i-sun"/></svg><span><b>Panchang and Grahan</b><span>Explore 180 days of local timings, eclipse visibility and reminders for vrats and festivals.</span></span><svg aria-hidden="true"><use href="#i-next"/></svg>
+   </button>
+   <button class="road-option" data-preview="2" aria-pressed="false" aria-controls="concept-body">
+    <svg aria-hidden="true"><use href="#i-library"/></svg><span><b>Granth Library</b><span>Download the Hanuman Chalisa, Sundarkand and other sacred texts to read offline.</span></span><svg aria-hidden="true"><use href="#i-next"/></svg>
+   </button>
+   <button class="road-option" data-preview="3" aria-pressed="false" aria-controls="concept-body">
+    <svg aria-hidden="true"><use href="#i-people"/></svg><span><b>Samuhik Sankalp</b><span>Share a Japa goal with friends and family. See how each person’s practice adds up.</span></span><svg aria-hidden="true"><use href="#i-next"/></svg>
+   </button>
+   <button class="road-option" data-preview="4" aria-pressed="false" aria-controls="concept-body">
+    <svg aria-hidden="true"><use href="#i-temple"/></svg><span><b>Beyond the counter</b><span>Choose from ten languages, celebrate milestones, add widgets and support verified temples.</span></span><svg aria-hidden="true"><use href="#i-next"/></svg>
+   </button>
+  </div>
+  <div class="road-art">
+   <div class="concept" role="group" aria-label="Interactive app design preview">
+    <div class="concept-glass">
+     <div class="concept-top">
+      <span><img class="app-icon" src="assets/dharmanilaya-icon.png" width="24" height="24" alt="">DharmaNilaya</span>
+      <button class="concept-theme" type="button" aria-label="Dark mode for design preview" aria-pressed="false"><svg aria-hidden="true"><use href="#i-moon"/></svg><svg aria-hidden="true"><use href="#i-dial"/></svg></button>
+     </div>
+     <div id="concept-body" aria-live="polite">
+      <div class="sample" aria-label="Japa preview" role="group">
+       <div class="practice-screen">
+        <div class="sample-kicker">Morning Japa</div>
+        <h3>Ram Naam</h3>
+        <button class="sample-counter" aria-label="Count one chant, 72 of 108" type="button">
+          <svg viewBox="0 0 240 240" aria-hidden="true">
+            <circle cx="120" cy="120" r="108" stroke-width="7" opacity=".15"/>
+            <circle class="bead-progress" cx="120" cy="120" r="108" pathLength="108" stroke-width="7" stroke-dasharray="108" stroke-dashoffset="36" transform="rotate(-90 120 120)"/>
+            <circle cx="120" cy="120" r="97" pathLength="108" stroke-width="2.5" stroke-dasharray=".05 .95" opacity=".42"/>
+          </svg>
+          <img src="assets/lotus.svg" width="32" height="30" alt="">
+          <strong>72</strong><span>of 108 chants</span>
+        </button>
+        <div class="session-count">Mala 2 of 2</div>
+        <div class="sample-box">
+          <div class="sample-line"><b>My Sadhana</b><small>1 of 3 done</small></div>
+          <div class="routine-progress"><i></i><i></i><i></i></div>
+          <div class="sample-line routine-next"><svg aria-hidden="true"><use href="#i-library"/></svg><span>Up next · Hanuman Chalisa</span></div>
+        </div>
+      </div>
+      </div>
+      <div class="sample" hidden aria-label="Panchang preview" role="group">
+       <div class="sample-kicker">Faridabad · Sample timings</div>
+      <h3>Panchang</h3>
+      <div class="sample-landscape">
+        <div class="sample-kicker">Shukla Paksha</div><b>Ekadashi</b>
+        <div class="sun-pair"><span><svg aria-hidden="true"><use href="#i-sun"/></svg>Sunrise <b>6:18 am</b></span><span><svg aria-hidden="true"><use href="#i-moon"/></svg>Sunset <b>6:42 pm</b></span></div>
+      </div>
+      <div class="sample-subhead">Upcoming observances</div>
+      <div class="sample-row"><svg aria-hidden="true"><use href="#i-bell"/></svg><div><b>Purnima</b><small>Evening reminder on</small></div></div>
+      <div class="sample-row"><svg aria-hidden="true"><use href="#i-moon"/></svg><div><b>Chandra Grahan</b><small>Visible from your location</small></div></div>
+      <div class="sample-row"><svg aria-hidden="true"><use href="#i-sun"/></svg><div><b>Amavasya</b><small>Krishna Paksha</small></div></div>
+      </div>
+      <div class="sample" hidden aria-label="Library preview" role="group">
+       <div class="sample-kicker">My collection</div>
+      <h3>Granth Library</h3>
+      <div class="reading">
+        <div class="sample-kicker">Continue reading</div>
+        <b>Hanuman Chalisa</b>
+        <span>Chaupai 16 of 40</span>
+        <i class="sample-track" style="--fill:40%"></i>
+      </div>
+      <div class="sample-subhead">Available offline</div>
+      <div class="sample-row"><span class="book"><svg aria-hidden="true"><use href="#i-sun"/></svg></span><div><b>Sundarkand</b><small>Awadhi · Devanagari</small></div></div>
+      <div class="sample-row"><span class="book"><svg aria-hidden="true"><use href="#i-goal"/></svg></span><div><b>Vishnu Sahasranama</b><small>Sanskrit · Devanagari</small></div></div>
+      <div class="sample-row"><span class="book"><svg aria-hidden="true"><use href="#i-moon"/></svg></span><div><b>Shiv Chalisa</b><small>Hindi · Devanagari</small></div></div>
+      </div>
+      <div class="sample" hidden aria-label="Sankalp preview" role="group">
+       <div class="sample-kicker">Samuhik Sankalp</div>
+      <h3>Ram Naam</h3>
+      <div class="sample-box shared">
+        <div class="sample-line"><b>Group progress</b><svg aria-hidden="true"><use href="#i-people"/></svg></div>
+        <div><strong>57,000</strong> / 1,00,000</div>
+        <i class="sample-track" style="--fill:57%"></i>
+        <small>43,000 chants remaining</small>
+      </div>
+      <div class="sample-subhead">Our circle</div>
+      <div class="sample-person"><i>Y</i><div><div class="sample-line"><b>You</b><small>20,000 / 40,000</small></div><i class="sample-track" style="--fill:50%"></i></div></div>
+      <div class="sample-person"><i>R</i><div><div class="sample-line"><b>Rahul</b><small>15,000 / 25,000</small></div><i class="sample-track" style="--fill:60%"></i></div></div>
+      <div class="sample-person"><i>A</i><div><div class="sample-line"><b>Amit</b><small>10,000 / 20,000</small></div><i class="sample-track" style="--fill:50%"></i></div></div>
+      <div class="sample-person"><i>P</i><div><div class="sample-line"><b>Priya</b><small>12,000 / 15,000</small></div><i class="sample-track" style="--fill:80%"></i></div></div>
+      </div>
+      <div class="sample" hidden aria-label="More preview" role="group">
+       <div class="sample-kicker">Personalise your practice</div>
+      <h3>More</h3>
+      <div class="sample-landscape temples"><svg aria-hidden="true"><use href="#i-temple"/></svg><b>Support a temple</b><span>Explore verified temples</span></div>
+      <div class="sample-row"><svg aria-hidden="true"><use href="#i-compass"/></svg><div><b>Spiritual compass</b><small>Find your direction</small></div></div>
+      <div class="sample-row"><svg aria-hidden="true"><use href="#i-languages"/></svg><div><b>App language</b><small>English · 10 languages</small></div></div>
+      <div class="sample-row"><svg aria-hidden="true"><use href="#i-widget"/></svg><div><b>Home screen widgets</b><small>Japa, Sankalp and timings</small></div></div>
+      <div class="sample-row"><svg aria-hidden="true"><use href="#i-goal"/></svg><div><b>My milestones</b><small>1 lakh chants completed</small></div></div>
+      </div>
+     </div>
+     <div class="concept-tabs" role="group" aria-label="Preview screen">
+      <button data-preview="0" aria-controls="concept-body" aria-pressed="true"><svg aria-hidden="true"><use href="#i-mala"/></svg>Japa</button>
+      <button data-preview="1" aria-controls="concept-body" aria-pressed="false"><svg aria-hidden="true"><use href="#i-sun"/></svg>Panchang</button>
+      <button data-preview="2" aria-controls="concept-body" aria-pressed="false"><svg aria-hidden="true"><use href="#i-library"/></svg>Library</button>
+      <button data-preview="3" aria-controls="concept-body" aria-pressed="false"><svg aria-hidden="true"><use href="#i-people"/></svg>Sankalp</button>
+      <button data-preview="4" aria-controls="concept-body" aria-pressed="false"><svg aria-hidden="true"><use href="#i-more"/></svg>More</button>
+     </div>
+    </div>
+   </div>
+   <div class="road-caption">Design preview <span>·</span> Sample data</div>
+  </div>
+  <div class="road-mobile" role="group" aria-label="Explore the planned features">
+   <button aria-label="Previous preview"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+   <b></b>
+   <button aria-label="Next preview"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+   <p aria-live="polite"></p>
+  </div>
+  <div class="road-invite">
+   <button class="btn" data-open="early-access"><svg aria-hidden="true"><use href="#i-mail"/></svg>Join the early access list</button>
+  </div>
+ </div>
+</section>
 <section id="faq" class="section wrap faq">
  <h2>Common <em>questions</em></h2>
- <details><summary>Can I download DharmaNilaya yet?</summary><p>The Android app is in testing. If you’d like to try an early version, <button data-open="contact">get in touch</button> and tell us which Android phone you use.</p></details>
+ <details><summary>Can I download DharmaNilaya yet?</summary><p>The Android app is in testing. You can <button data-open="early-access">join the early access list</button> to request an invitation.</p></details>
  <details><summary>What is Japa?</summary><p>Japa is the repetition of a sacred name or mantra. A mala is a string of beads used to keep count. In DharmaNilaya you can choose a round of 27, 54, 108 or 1,008 repetitions.</p></details>
  <details><summary>What does the Panchang show?</summary><p>The Panchang is a Hindu calendar. You can see the lunar day (Tithi), the Moon’s position among the lunar mansions (Nakshatra), and the times when these change for the selected day.</p></details>
  <details><summary>Will the app be free?</summary><p>We plan to keep basic Japa counting and today’s Panchang free. An optional Premium plan will include Sankalp tracking, the seven-day Panchang, reminders and the spiritual compass. Pricing is still being finalised.</p></details>
@@ -129,13 +266,25 @@
  <img id="zoom" width="864" height="1872" alt="">
  <div class="choices" role="group" aria-label="Choose a screen"><button>Japa</button><button>Panchang</button><button>Sankalp</button><button>Settings</button></div>
 </dialog>
+<dialog id="early-access" aria-labelledby="early-title" aria-describedby="early-note">
+ <button class="close" data-close aria-label="Close early access"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+ <img class="app-icon" src="assets/dharmanilaya-icon.png" alt="" width="48" height="48">
+ <h2 id="early-title">Join the early access list</h2>
+ <p id="early-note">Send us the prepared email to request an Android testing invite. We’ll use your address for early access updates only.</p>
+ <a class="btn primary" href="mailto:dharmanilaya108@gmail.com?subject=DharmaNilaya%20early%20access&amp;body=Please%20add%20me%20to%20the%20DharmaNilaya%20Android%20early%20access%20list.%20I%20agree%20to%20receive%20early%20access%20updates%20at%20this%20email%20address."><svg aria-hidden="true"><use href="#i-mail"/></svg>Open email app</a>
+ <small>No email app? Send “Join early access” to</small>
+ <span class="email">dharmanilaya108@gmail.com</span>
+ <button class="copy-address">Copy email address</button>
+ <small role="status" class="copy-status"></small>
+ <small>You can leave the list by replying “Unsubscribe”.</small>
+</dialog>
 <dialog id="contact" aria-labelledby="contact-title">
  <button class="close" data-close aria-label="Close contact details"><svg><use href="#i-close"/></svg></button>
  <img class="app-icon" src="assets/dharmanilaya-icon.png" alt="" width="44" height="44">
  <h2 id="contact-title">Get in touch</h2>
  <p>Interested in testing DharmaNilaya or sharing feedback? Send us an email.</p>
  <a class="email" href="mailto:dharmanilaya108@gmail.com">dharmanilaya108@gmail.com</a>
- <div class="actions"><a class="btn primary" href="mailto:dharmanilaya108@gmail.com?subject=DharmaNilaya%20Android%20testing">Email us</a><button id="copy" class="btn outline">Copy email</button></div>
+ <div class="actions"><a class="btn primary" href="mailto:dharmanilaya108@gmail.com?subject=DharmaNilaya%20Android%20testing">Email us</a><button id="copy" class="copy-address btn outline">Copy email</button></div>
  <small id="copy-state" role="status"></small>
 </dialog>
 </body></html>

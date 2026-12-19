@@ -121,20 +121,68 @@ plan.addEventListener('submit', event => { event.preventDefault(); updatePlan();
 plan.addEventListener('reset', () => requestAnimationFrame(updatePlan));
 updatePlan();
 
-const copyState = byId('copy-state');
-byId('copy').addEventListener('click', async () => {
-  const link = document.querySelector('#contact .email');
-  try {
-    await navigator.clipboard.writeText(link.textContent);
-    copyState.textContent = 'Email address copied.';
-  } catch {
-    const selection = window.getSelection();
-    selection.selectAllChildren(link);
-    copyState.textContent = 'Select Copy to copy the highlighted address.';
-  }
-});
-byId('contact').addEventListener('close', () => { copyState.textContent = ''; });
+for (const dialog of [byId('contact'), byId('early-access')]) {
+  const link = dialog.querySelector('.email');
+  const result = dialog.querySelector('[role="status"]');
+  dialog.querySelector('.copy-address').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(link.textContent);
+      result.textContent = 'Email address copied.';
+    } catch {
+      window.getSelection().selectAllChildren(link);
+      result.textContent = 'Select Copy to copy the highlighted address.';
+    }
+  });
+  dialog.addEventListener('close', () => { result.textContent = ''; });
+}
 
+// The concept uses sample data only. Keep it separate from the current app gallery.
+const preview = document.querySelector('.concept');
+const previewButtons = document.querySelectorAll('[data-preview]');
+const previewScreens = preview.querySelectorAll('.sample');
+const mobilePreview = document.querySelector('.road-mobile');
+const descriptions = document.querySelectorAll('.road-option');
+let activePreview = 0;
+function showPreview(index) {
+  activePreview = index;
+  mobilePreview.querySelector('b').textContent = descriptions[index].querySelector('b').textContent;
+  mobilePreview.querySelector('p').textContent = descriptions[index].querySelector('span span').textContent;
+  for (const button of previewButtons) {
+    button.setAttribute('aria-pressed', String(Number(button.dataset.preview) === index));
+  }
+  previewScreens.forEach((screen, i) => { screen.hidden = index !== i; });
+}
+for (const button of previewButtons) {
+  button.addEventListener('click', () => showPreview(Number(button.dataset.preview)));
+}
+mobilePreview.querySelectorAll('button').forEach((button, i) => {
+  button.addEventListener('click', () => {
+    const total = previewScreens.length;
+    showPreview((activePreview + (i ? 1 : -1) + total) % total);
+  });
+});
+showPreview(0);
+const themeButton = preview.querySelector('.concept-theme');
+themeButton.addEventListener('click', () => {
+  themeButton.setAttribute('aria-pressed', String(preview.classList.toggle('night')));
+});
+
+const sampleCounter = preview.querySelector('.sample-counter');
+const sampleNumber = sampleCounter.querySelector('strong');
+const sampleLabel = sampleCounter.querySelector('span');
+const sampleArc = sampleCounter.querySelector('.bead-progress');
+sampleCounter.addEventListener('click', () => {
+  const value = Number(sampleNumber.textContent) % 108 + 1;
+  sampleNumber.textContent = value;
+  sampleArc.setAttribute('stroke-dashoffset', 108 - value);
+  sampleLabel.textContent = value === 108 ? 'Tap to restart' : 'of 108 chants';
+  sampleCounter.setAttribute('aria-label', value === 108 ? 'Mala complete. Restart preview' : 'Count one chant, ' + value + ' of 108');
+  preview.querySelector('.session-count').textContent = value === 108 ? 'Two malas complete' : 'Mala 2 of 2';
+  preview.querySelector('.sample-box small').textContent = value === 108 ? '2 of 3 done' : '1 of 3 done';
+  const progress = preview.querySelector('.routine-progress');
+  progress.style.setProperty('--partial', (value / 108 * 100) + '%');
+  progress.classList.toggle('finished', value === 108);
+});
 // The counter in the screenshot is 64% of the display width, centred 37% down.
 // Match that circle to the SVG before moving the count from 78 to 108.
 function createJourney() {
