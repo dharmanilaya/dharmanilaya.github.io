@@ -85,7 +85,10 @@ details p{max-width:44em;padding:0 20px 24px 0;line-height:1.7}
 footer{border-top:1px solid var(--rule);padding-block:34px;background:#fff8ec}
 footer .wrap{justify-content:space-between;gap:18px;flex-wrap:wrap}
 footer .brand{font-size:1.4rem}
-footer a:last-child{font-weight:500}
+footer a[href^="mailto:"]{font-weight:500}
+.legal-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;font-weight:500;color:var(--rust2)}
+.legal-links a{display:flex;align-items:center;min-height:44px}
+.legal-links a:hover{text-decoration:underline;text-underline-offset:4px}
 body:has(dialog[open]){overflow:hidden}
 dialog{border:0;border-radius:26px;background:var(--cream);color:var(--ink);width:min(93%,440px);text-align:center;max-height:94dvh;padding:38px 26px 30px;box-shadow:0 24px 80px #241c1552}
 dialog::backdrop{background:#221109ae;backdrop-filter:blur(6px)}
@@ -137,6 +140,9 @@ dialog small{color:var(--muted);font-size:.9rem}
  .split h2{max-width:100%}
  .split>div p{max-width:none}
 }
+@media(max-width:900px){
+ .legal-links{flex-basis:100%}
+}
 @media(max-width:710px){
  .wrap{width:90%}.top{gap:8px;height:68px}.brand{font-size:1.26rem}.brand img{width:32px}
  .contact svg{display:none}.contact{font-size:.85rem;padding:0 14px;height:38px}
@@ -159,7 +165,7 @@ dialog small{color:var(--muted);font-size:.9rem}
  article+article,article:nth-child(3){border-left:0;border-top:1px solid var(--rule)}
  article svg{grid-row:1/4;width:36px;height:36px}article button{justify-self:start}
  h2{font-size:2.05rem}.faq h2{margin-bottom:16px}summary{font-size:1.06rem}
- footer .wrap{flex-direction:column}footer .brand{margin:0}
+ footer .wrap{flex-direction:column;gap:10px}.legal-links{flex-basis:auto}footer .brand{margin:0}
  .choices button{padding:9px clamp(6px,2.2vw,13px);font-size:.875rem}
  #gallery img{max-width:78%}
  #gallery .close{right:0;width:35px;height:35px}
